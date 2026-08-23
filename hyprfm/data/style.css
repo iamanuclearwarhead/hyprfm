@@ -1,0 +1,68 @@
+/* hyprfm base styles - Nautilus-inspired, override freely in
+   ~/.config/hyprfm/style.css */
+
+.hyprfm-pathbar {
+  padding: 4px 8px;
+  border-bottom: 1px solid alpha(currentColor, 0.08);
+}
+
+.hyprfm-crumb {
+  padding: 2px 6px;
+  min-height: 24px;
+  font-weight: normal;
+  color: alpha(currentColor, 0.75);
+}
+
+.hyprfm-crumb-current {
+  font-weight: bold;
+  color: currentColor;
+}
+
+.hyprfm-list {
+  background: transparent;
+}
+
+.hyprfm-list row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.hyprfm-grid {
+  background: transparent;
+  padding: 8px;
+}
+
+.hyprfm-grid child {
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.pane-status {
+  padding: 4px 10px;
+  font-size: 0.85em;
+  color: alpha(currentColor, 0.65);
+  border-top: 1px solid alpha(currentColor, 0.08);
+}
+
+.file-pane.active-pane .pane-status {
+  color: @accent_color;
+}
+
+.file-pane {
+  border-left: 2px solid transparent;
+}
+
+.file-pane.active-pane {
+  border-left: 2px solid alpha(@accent_bg_color, 0.6);
+}
+
+.hyprfm-sidebar-heading {
+  font-size: 0.8em;
+  font-weight: bold;
+  opacity: 0.55;
+  padding: 8px 6px 2px 6px;
+}
+
+.hyprfm-terminal {
+  border-top: 1px solid alpha(currentColor, 0.15);
+}

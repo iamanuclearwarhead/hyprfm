@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyprfm"
+version = "0.1.0"
+description = "A fast, customizable file manager for Hyprland - Dolphin functionality, Nautilus looks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "iamanuclearwarhead" }]
+dependencies = ["PyGObject>=3.42"]
+
+[project.scripts]
+hyprfm = "hyprfm.app:main"
+
+[project.urls]
+Homepage = "https://github.com/iamanuclearwarhead/hyprfm"
+
+[tool.setuptools]
+packages = ["hyprfm"]
+
+[tool.setuptools.package-data]
+hyprfm = ["data/*"]

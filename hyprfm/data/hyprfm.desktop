@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=hyprfm
+GenericName=File Manager
+Comment=A fast, customizable file manager for Hyprland
+Exec=hyprfm %U
+Icon=system-file-manager
+Terminal=false
+Type=Application
+Categories=System;FileTools;FileManager;GTK;
+MimeType=inode/directory;
+StartupWMClass=dev.hyprfm.HyprFM
