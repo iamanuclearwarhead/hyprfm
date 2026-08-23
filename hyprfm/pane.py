@@ -1,6 +1,3 @@
-"""FilePane: one browsable directory view (breadcrumbs, list/grid, filter,
-status bar). A tab holds one pane, or two when split view is on."""
-
 import os
 
 import gi
@@ -59,14 +56,12 @@ class FilePane(Gtk.Box):
         self._build_views()
         self._build_statusbar()
 
-        # Track focus so the window knows which pane is "active".
         focus = Gtk.EventControllerFocus()
         focus.connect("enter", lambda *a: self.win.set_active_pane(self))
         self.add_controller(focus)
 
         self.navigate(path, record=False)
 
-    # ------------------------------------------------------------- path bar
 
     def _build_pathbar(self):
         self.path_stack = Gtk.Stack()
@@ -93,7 +88,6 @@ class FilePane(Gtk.Box):
         self.path_entry.add_controller(entry_key)
         self.path_stack.add_named(self.path_entry, "entry")
 
-        # Click on empty crumb area also opens the entry (like Dolphin).
         crumb_click = Gtk.GestureClick()
         crumb_click.connect("released", lambda *a: self.edit_path())
         crumbs_scroll.add_controller(crumb_click)
@@ -107,7 +101,7 @@ class FilePane(Gtk.Box):
 
         path = self.current_dir.get_path() or "/"
         home = os.path.expanduser("~")
-        segments = []  # (label_or_None, icon_or_None, full_path)
+        segments = []
         if path == home or path.startswith(home + os.sep):
             segments.append((None, "user-home-symbolic", home))
             rest = path[len(home):].strip(os.sep)
@@ -154,7 +148,6 @@ class FilePane(Gtk.Box):
             return True
         return False
 
-    # ----------------------------------------------------------- filter bar
 
     def _build_filterbar(self):
         self.filter_entry = Gtk.SearchEntry(placeholder_text="Filter by name")
@@ -182,7 +175,6 @@ class FilePane(Gtk.Box):
         self.filter.changed(Gtk.FilterChange.DIFFERENT)
         self._update_status()
 
-    # ---------------------------------------------------------------- views
 
     def _build_views(self):
         cfg = config.get()
@@ -193,8 +185,6 @@ class FilePane(Gtk.Box):
         self.filter = Gtk.CustomFilter.new(self._filter_func)
         filter_model = Gtk.FilterListModel(model=self.dirlist, filter=self.filter)
 
-        # Column view is created first so its click-column sorter can drive
-        # the sort model (shared with the grid view).
         self.column_view = Gtk.ColumnView()
         self.column_view.set_enable_rubberband(True)
         self.column_view.add_css_class("hyprfm-list")
@@ -297,7 +287,6 @@ class FilePane(Gtk.Box):
             return False
         return True
 
-    # cell factories -------------------------------------------------------
 
     def _setup_name_cell(self, _f, item):
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
@@ -375,7 +364,6 @@ class FilePane(Gtk.Box):
         label.set_label(info.get_display_name())
         label.set_tooltip_text(info.get_display_name())
 
-    # ------------------------------------------------------------ statusbar
 
     def _build_statusbar(self):
         self.status_label = Gtk.Label(xalign=0)
@@ -409,7 +397,6 @@ class FilePane(Gtk.Box):
         except GLib.Error:
             self._free_space = ""
 
-    # ------------------------------------------------------------ selection
 
     def selected_items(self):
         bitset = self.selection.get_selection()
@@ -430,7 +417,6 @@ class FilePane(Gtk.Box):
         for i in range(current.get_size()):
             self.selection.unselect_item(current.get_nth(i))
 
-    # ----------------------------------------------------------- navigation
 
     def navigate(self, target, record=True):
         if isinstance(target, str):
@@ -481,7 +467,6 @@ class FilePane(Gtk.Box):
                 self.win.toast(error.message)
             self._update_status()
 
-    # -------------------------------------------------------------- actions
 
     def set_view_mode(self, mode):
         self.view_mode = mode
@@ -511,7 +496,6 @@ class FilePane(Gtk.Box):
         else:
             self.win.launch_file(gfile)
 
-    # -------------------------------------------------- context menu / DnD
 
     def _pick_list_item(self, view, x, y):
         widget = view.pick(x, y, Gtk.PickFlags.DEFAULT)
@@ -533,7 +517,6 @@ class FilePane(Gtk.Box):
                 if info_is_dir(info):
                     self.win.open_new_tab(info_file(info))
             return
-        # Right click: fix up selection, then show the menu.
         if item is not None:
             pos = item.get_position()
             if not self.selection.is_selected(pos):

@@ -1,6 +1,3 @@
-"""Main window: header bar, tabs, split view, sidebar, terminal panel and
-all window-level actions (which operate on the active pane)."""
-
 import fnmatch
 import os
 
@@ -17,7 +14,6 @@ from .termpanel import TerminalPanel
 
 
 class TabContent(Gtk.Paned):
-    """One tab: a single pane, or two panes in split view."""
 
     def __init__(self, win, path):
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
@@ -63,7 +59,6 @@ class Window(Adw.ApplicationWindow):
 
         self._install_actions()
 
-        # --- header bar
         header = Adw.HeaderBar()
         nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         nav_box.add_css_class("linked")
@@ -95,7 +90,6 @@ class Window(Adw.ApplicationWindow):
         tab_btn.set_tooltip_text("New tab (Ctrl+T)")
         header.pack_end(tab_btn)
 
-        # --- tabs + terminal
         self.tab_view = Adw.TabView()
         self.tab_view.connect("close-page", self._on_close_page)
         self.tab_view.connect("notify::selected-page", self._on_tab_switched)
@@ -113,7 +107,6 @@ class Window(Adw.ApplicationWindow):
         toolbar_view.add_top_bar(tab_bar)
         toolbar_view.set_content(self.content_paned)
 
-        # --- sidebar
         self.places = Places(self)
         split_view = Adw.OverlaySplitView(
             sidebar=self.places,
@@ -127,7 +120,6 @@ class Window(Adw.ApplicationWindow):
 
         self.open_new_tab(path or config.start_dir())
 
-    # ------------------------------------------------------------- helpers
 
     @property
     def app(self):
@@ -169,7 +161,6 @@ class Window(Adw.ApplicationWindow):
             self.active_pane.navigate(path)
 
     def on_pane_location_changed(self, pane):
-        # Update the tab title and window title.
         content = pane.get_ancestor(TabContent)
         if content is not None:
             page = self.tab_view.get_page(content)
@@ -197,7 +188,6 @@ class Window(Adw.ApplicationWindow):
             self.toast(f"{verb} {count} item{'s' if count != 1 else ''}")
         return False
 
-    # ---------------------------------------------------------------- tabs
 
     def open_new_tab(self, path):
         content = TabContent(self, path)
@@ -224,7 +214,6 @@ class Window(Adw.ApplicationWindow):
             )
             self.set_active_pane(target)
 
-    # ------------------------------------------------------------ terminal
 
     def toggle_terminal_panel(self):
         if self._terminal_visible:
@@ -246,7 +235,6 @@ class Window(Adw.ApplicationWindow):
             if self.active_pane:
                 self.active_pane.grab_view_focus()
 
-    # -------------------------------------------------------------- actions
 
     def _add_action(self, name, callback, param_type=None):
         action = Gio.SimpleAction.new(name, param_type)
@@ -255,7 +243,7 @@ class Window(Adw.ApplicationWindow):
         return action
 
     def _install_actions(self):
-        pane = lambda: self.active_pane  # noqa: E731
+        pane = lambda: self.active_pane
 
         self._add_action("back", lambda *a: pane().go_back())
         self._add_action("forward", lambda *a: pane().go_forward())
@@ -503,7 +491,6 @@ class Window(Adw.ApplicationWindow):
         )
         about.present(self)
 
-    # ---------------------------------------------------------------- menus
 
     def _build_main_menu(self):
         menu = Gio.Menu()
@@ -563,8 +550,6 @@ class Window(Adw.ApplicationWindow):
 
         s_open = Gio.Menu()
         s_open.append("Open", "win.open-selected")
-        # win.open-selected handled through activate; simpler: reuse rename of
-        # first item -- instead we register a tiny inline action below.
         self._ensure_open_selected_action()
         if single and not dirs:
             content_type = items[0].get_content_type()

@@ -1,5 +1,3 @@
-"""Sidebar with places, user bookmarks and mounted devices."""
-
 import os
 
 import gi

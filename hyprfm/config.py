@@ -1,11 +1,3 @@
-"""Configuration loading for hyprfm.
-
-User config lives at $XDG_CONFIG_HOME/hyprfm/config.toml and is deep-merged
-over the built-in defaults, so users only override what they care about.
-An optional style.css in the same directory is loaded after the app CSS and
-can restyle anything.
-"""
-
 import copy
 import os
 import shutil
@@ -22,12 +14,12 @@ DEFAULTS = {
     "general": {
         "start_dir": "~",
         "show_hidden": False,
-        "default_view": "list",  # "list" or "grid"
-        "sort_by": "name",  # "name", "size" or "modified"
+        "default_view": "list",
+        "sort_by": "name",
         "directories_first": True,
         "single_click": False,
-        "terminal": "",  # auto-detect when empty
-        "terminal_sync": True,  # keep embedded terminal cd'd to current dir
+        "terminal": "",
+        "terminal_sync": True,
         "date_format": "%d %b %Y  %H:%M",
     },
     "window": {
@@ -93,7 +85,6 @@ def _deep_merge(base, override):
 
 
 def ensure_user_config():
-    """Create the user config file from the shipped default on first run."""
     os.makedirs(CONFIG_DIR, exist_ok=True)
     if not os.path.exists(CONFIG_FILE):
         shutil.copy(os.path.join(DATA_DIR, "config.default.toml"), CONFIG_FILE)
@@ -137,7 +128,6 @@ def start_dir():
 
 
 def terminal_command():
-    """The configured terminal, or the first one found on PATH."""
     cmd = general("terminal")
     if cmd:
         return cmd

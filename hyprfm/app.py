@@ -1,5 +1,3 @@
-"""Application entry point: CSS/theme handling and keybinding setup."""
-
 import os
 import sys
 
@@ -17,7 +15,7 @@ def _load_provider(css, priority):
     provider = Gtk.CssProvider()
     try:
         provider.load_from_string(css)
-    except AttributeError:  # PyGObject < 3.46
+    except AttributeError:
         provider.load_from_data(css.encode())
     Gtk.StyleContext.add_provider_for_display(
         Gdk.Display.get_default(), provider, priority
@@ -60,8 +58,6 @@ class HyprFM(Adw.Application):
         win.present()
 
     def apply_theme(self):
-        """(Re)apply config-driven CSS: accent color, font, inline css and
-        the user's style.css."""
         display = Gdk.Display.get_default()
         for provider in self._theme_providers:
             Gtk.StyleContext.remove_provider_for_display(display, provider)

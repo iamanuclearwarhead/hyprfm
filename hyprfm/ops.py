@@ -1,6 +1,3 @@
-"""File operations. Heavy work runs in a background thread; completion is
-reported back on the main loop via GLib.idle_add."""
-
 import os
 import shlex
 import shutil
@@ -14,7 +11,6 @@ from gi.repository import Gio, GLib
 
 
 def unique_target(dest_dir, name):
-    """Return a path in dest_dir that does not exist yet, Nautilus-style."""
     target = os.path.join(dest_dir, name)
     if not os.path.exists(target):
         return target
@@ -31,10 +27,6 @@ def unique_target(dest_dir, name):
 
 
 def transfer(files, dest_dir, move, on_done):
-    """Copy or move a list of Gio.File into dest_dir (a path string).
-
-    on_done(errors: list[str]) is called on the main loop.
-    """
     paths = [f.get_path() for f in files if f.get_path()]
 
     def worker():
@@ -52,7 +44,7 @@ def transfer(files, dest_dir, move, on_done):
                     continue
                 if move:
                     if os.path.dirname(src_real) == dest_real:
-                        continue  # moving to same place is a no-op
+                        continue
                     target = os.path.join(dest_dir, base)
                     if os.path.exists(target):
                         target = unique_target(dest_dir, base)
@@ -71,7 +63,6 @@ def transfer(files, dest_dir, move, on_done):
 
 
 def delete(files, on_done):
-    """Permanently delete files/directories in a background thread."""
     paths = [f.get_path() for f in files if f.get_path()]
 
     def worker():
@@ -90,7 +81,6 @@ def delete(files, on_done):
 
 
 def trash(files):
-    """Move files to trash. Returns a list of error strings."""
     errors = []
     for f in files:
         try:
@@ -101,7 +91,6 @@ def trash(files):
 
 
 def rename(gfile, new_name):
-    """Rename a single file. Returns error string or None."""
     try:
         gfile.set_display_name(new_name, None)
         return None
@@ -138,8 +127,6 @@ def open_terminal(command, cwd):
 
 
 def run_custom_action(command, files, cwd):
-    """Run a custom action command. Placeholders: %f first file, %F all
-    files, %d current directory."""
     paths = [f.get_path() for f in files if f.get_path()]
     argv = []
     for token in shlex.split(command):

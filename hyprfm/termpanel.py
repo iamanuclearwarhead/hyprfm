@@ -1,6 +1,3 @@
-"""Embedded terminal panel (F4, like Dolphin). Uses VTE when available and
-falls back to a hint page when the gtk4 VTE bindings are not installed."""
-
 import os
 import shlex
 
@@ -76,7 +73,6 @@ class TerminalPanel(Gtk.Box):
         self.win.hide_terminal_panel()
 
     def sync_directory(self, path):
-        """cd the embedded shell to path (Dolphin-style location sync)."""
         if (
             VTE_AVAILABLE
             and self._spawned

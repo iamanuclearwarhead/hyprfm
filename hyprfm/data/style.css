@@ -1,6 +1,3 @@
-/* hyprfm base styles - Nautilus-inspired, override freely in
-   ~/.config/hyprfm/style.css */
-
 .hyprfm-pathbar {
   padding: 4px 8px;
   border-bottom: 1px solid alpha(currentColor, 0.08);

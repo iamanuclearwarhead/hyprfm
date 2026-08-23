@@ -1,5 +1,3 @@
-"""Dialogs: text prompts, batch rename, properties, shortcuts overview."""
-
 import os
 import re
 import stat
@@ -14,7 +12,6 @@ from . import config, ops
 
 
 def prompt_text(parent, heading, initial, accept_label, callback):
-    """Ask for a single line of text; callback(text) on accept."""
     dialog = Adw.AlertDialog(heading=heading)
     entry = Gtk.Entry(text=initial)
     entry.set_activates_default(True)
@@ -49,11 +46,6 @@ def confirm(parent, heading, body, accept_label, callback):
 
 
 def apply_rename_pattern(pattern, names):
-    """Compute new names from a Dolphin-style pattern.
-
-    '#' runs become zero-padded counters, '{name}' inserts the original
-    name without extension. Extensions are always preserved.
-    """
     results = []
     for i, name in enumerate(names, start=1):
         stem, ext = os.path.splitext(name)
@@ -69,7 +61,6 @@ def apply_rename_pattern(pattern, names):
 
 
 def batch_rename(parent_window, files):
-    """Dolphin-style batch rename with live preview."""
     names = [f.get_basename() for f in files]
 
     dialog = Adw.Dialog(title="Batch Rename", content_width=520, content_height=480)
@@ -188,7 +179,6 @@ def properties(parent_window, gfile):
 
 
 def shortcuts(parent_window):
-    """Show the configured keybindings (reflects the user's config)."""
     dialog = Adw.Dialog(title="Keyboard Shortcuts", content_width=440, content_height=560)
     toolbar = Adw.ToolbarView()
     toolbar.add_top_bar(Adw.HeaderBar())
