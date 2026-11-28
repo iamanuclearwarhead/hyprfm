@@ -60,6 +60,12 @@ properties = "<Alt>Return"
 copy-path = "<Ctrl><Shift>c"
 add-bookmark = "<Ctrl>b"
 
+# Sidebar places. Choose which XDG user directories to show (and their order).
+# Available: "documents", "downloads", "music", "pictures", "videos", "desktop",
+# "publicshare", "templates", "projects". Set to [] to hide all special dirs.
+[places]
+special_dirs = ["documents", "downloads", "music", "pictures", "videos", "desktop"]
+
 # Sidebar bookmarks. Add as many [[bookmarks]] blocks as you like.
 # [[bookmarks]]
 # name = "Projects"

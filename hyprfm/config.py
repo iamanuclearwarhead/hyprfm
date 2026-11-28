@@ -34,6 +34,16 @@ DEFAULTS = {
         "icon_size_grid": 64,
         "css": "",
     },
+    "places": {
+        "special_dirs": [
+            "documents",
+            "downloads",
+            "music",
+            "pictures",
+            "videos",
+            "desktop",
+        ],
+    },
     "keybindings": {
         "back": "<Alt>Left",
         "forward": "<Alt>Right",
