@@ -25,6 +25,7 @@ everything lives in `~/.config/hyprfm/config.toml` (created on first run):
 - **every keybinding** is rebindable under `[keybindings]` (gtk accelerator syntax)
 - **accent color, font, icon sizes and arbitrary css** under `[appearance]`
 - **full theming** via `~/.config/hyprfm/style.css` (gtk4 css, loaded last so it wins)
+- **sidebar places** under `[places]` (`special_dirs` selects which xdg user directories to show)
 - **sidebar bookmarks** via `[[bookmarks]]` blocks
 - **custom context-menu actions** via `[[actions]]` blocks, with `%f` / `%F` / `%d`
   placeholders and optional mimetype filters:
